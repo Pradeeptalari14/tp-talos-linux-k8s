@@ -1,0 +1,21 @@
+version: v1alpha1
+debug: false
+persist: true
+machine:
+  type: controlplane
+  features:
+    rbac: true
+    stableHostname: true
+    apidCheckExtKeyUsage: true
+    hostDNS:
+      enabled: true
+      forwardKubeDNSToHost: true
+  network:
+    kubespan:
+      enabled: true
+cluster:
+  network:
+    cni:
+      name: none # Cilium eBPF deployed post-bootstrap
+  proxy:
+    disabled: true # Kube-proxy replacement via Cilium
